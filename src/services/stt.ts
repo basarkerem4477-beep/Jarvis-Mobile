@@ -1,6 +1,15 @@
 import { PermissionsAndroid, Platform } from 'react-native';
-import { initWhisper, type WhisperContext } from 'whisper.rn';
-import LiveAudioStream from '@fugood/react-native-audio-pcm-stream';
+import type { WhisperContext } from 'whisper.rn';
+
+// Yerel kütüphaneler açılışta değil, ilk kullanımda yüklenir (açılış çökmesini önler).
+const initWhisper = (opts: any): Promise<WhisperContext> => require('whisper.rn').initWhisper(opts);
+const pcm = () => require('@fugood/react-native-audio-pcm-stream').default;
+const LiveAudioStream = {
+  init: (o: Record<string, unknown>) => pcm().init(o),
+  on: (e: 'data', cb: (b64: string) => void) => pcm().on(e, cb),
+  start: () => pcm().start(),
+  stop: () => pcm().stop(),
+};
 import type { CatalogEntry } from '../types';
 import { CACHE_DIR, ensureDir, exists, stripScheme, writeBase64, remove } from './fs';
 import { localUri } from './models';

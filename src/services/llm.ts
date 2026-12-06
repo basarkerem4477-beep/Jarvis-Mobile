@@ -1,4 +1,7 @@
-import { initLlama, type LlamaContext } from 'llama.rn';
+import type { LlamaContext } from 'llama.rn';
+
+// Yerel kütüphane açılışta değil, ilk kullanımda yüklenir (açılış çökmesini önler).
+const initLlama = (params: any): Promise<LlamaContext> => require('llama.rn').initLlama(params);
 import type { CatalogEntry } from '../types';
 import { localUri, recordLoad } from './models';
 import { exists, stripScheme } from './fs';
