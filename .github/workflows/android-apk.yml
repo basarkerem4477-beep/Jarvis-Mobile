@@ -32,6 +32,7 @@ jobs:
 
       - name: Gradle ayarları
         run: |
+          echo "" >> android/gradle.properties
           echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g" >> android/gradle.properties
           echo "org.gradle.daemon=false" >> android/gradle.properties
 
