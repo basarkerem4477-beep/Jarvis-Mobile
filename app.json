@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "JARVIS Mobile",
+    "slug": "jarvis-mobile",
+    "scheme": "jarvis",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#05070F",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.basarkerem.jarvismobile",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "JARVIS, Türkçe sesli komutlarını çevrimdışı anlamak için mikrofonu kullanır.",
+        "NSCalendarsUsageDescription": "JARVIS, istediğinde takvimine etkinlik ekleyebilmek için takvime erişir.",
+        "NSCalendarsFullAccessUsageDescription": "JARVIS, istediğinde takvimine etkinlik ekleyebilmek için takvime erişir."
+      }
+    },
+    "android": {
+      "package": "com.basarkerem.jarvismobile",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.READ_CALENDAR",
+        "android.permission.WRITE_CALENDAR",
+        "android.permission.VIBRATE"
+      ]
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-audio",
+      "llama.rn",
+      [
+        "expo-build-properties",
+        {
+          "android": { "minSdkVersion": 26, "largeHeap": true },
+          "ios": { "deploymentTarget": "16.0" }
+        }
+      ],
+      [
+        "expo-notifications",
+        { "color": "#1E9BFF" }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "JARVIS, istediğinde takvimine etkinlik ekleyebilmek için takvime erişir."
+        }
+      ]
+    ]
+  }
+}

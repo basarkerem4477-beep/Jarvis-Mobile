@@ -1,0 +1,36 @@
+name: EAS Build (Expo hesabı gerekir)
+
+# Expo EAS bulut derlemesini başlatır.
+# Gerekli gizli anahtar: GitHub → Settings → Secrets and variables → Actions → EXPO_TOKEN
+# (Token'ı expo.dev → Account settings → Access tokens bölümünden sen oluşturursun;
+#  sohbete veya koda ASLA yazma.)
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: "Platform"
+        required: true
+        default: android
+        type: choice
+        options: [android, ios]
+      profile:
+        description: "Profil"
+        required: true
+        default: preview
+        type: choice
+        options: [preview, development, production]
+
+jobs:
+  eas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm install --no-audit --no-fund
+      - run: eas build --platform ${{ inputs.platform }} --profile ${{ inputs.profile }} --non-interactive

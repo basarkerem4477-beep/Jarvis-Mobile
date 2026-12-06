@@ -1,0 +1,16 @@
+node_modules/
+.expo/
+dist/
+web-build/
+android/
+ios/
+*.apk
+*.aab
+*.ipa
+*.jks
+*.keystore
+.env
+.env.*
+npm-debug.*
+.DS_Store
+expo-env.d.ts
